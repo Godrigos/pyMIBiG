@@ -33,5 +33,6 @@ def download_aa(basedir: str) -> None:
         except requests.exceptions.RequestException:
             console.print('[bold red]Connection error or timed '
                           'out.[/bold red]')
+            sys.exit()
     else:
         console.print('[bold green]Loading protein sequences...[/bold green]')
