@@ -32,5 +32,6 @@ def download_json(basedir: str) -> None:
         except requests.exceptions.RequestException:
             console.print('[bold red]Connection error or timed '
                           'out.[/bold red]')
+            sys.exit()
     else:
         console.print('[bold green]Loading JSON metadata...[/bold green]')
