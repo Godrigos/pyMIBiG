@@ -32,5 +32,6 @@ def download_nucl(basedir: str) -> None:
         except requests.exceptions.RequestException:
             console.print('[bold red]Connection error or timed '
                           'out.[/bold red]')
+            sys.exit()
     else:
         console.print('[bold green]Loading nucleotide sequences...[/bold green]')
