@@ -33,7 +33,7 @@ def get_args() -> Args:
     args = parser.parse_args()
 
     if not (args.organism or args.product or args.biosynt):
-        parser.error('At least one of the following arguments is requires: '
+        parser.error('At least one of the following arguments is required: '
                      'organism, product, biosynt')
 
     return Args(args)
