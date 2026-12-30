@@ -46,7 +46,6 @@ include = [
   "main.py",
   "/src"
 ]
-HATCH_BUILD_CLEAN = "true"
 
 [tool.hatch.envs.types]
 extra-dependencies = [
