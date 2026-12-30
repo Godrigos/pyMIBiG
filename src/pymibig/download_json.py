@@ -16,19 +16,20 @@ def download_json(basedir: str) -> None:
     '''
     Download JSON files tar.gz compressed.
 
-    Argumnents:
-    basedir -- main module path
+    Parameters:
+    ----------
+    basedir : str
+        main module path
     '''
     if not os.path.exists(f'{basedir}/src/db/{METADATA}'):
         try:
             resp = requests.get(JSON_LINK, stream=True, timeout=60)
             total_size = int(resp.headers.get('content-length', 0))
             with open(f'{basedir}/src/db/{METADATA}', mode='wb') as file:
-                for chunk in track(resp.iter_content(chunk_size=CHUNK_SIZE),
+                file.writelines(track(resp.iter_content(chunk_size=CHUNK_SIZE),
                 description='[bold green]Downloading MIBiG metadata'
                             '...[/bold green]',
-                total=total_size / CHUNK_SIZE):
-                    file.write(chunk)
+                total=total_size / CHUNK_SIZE))
         except PermissionError:
             console.print('[bold red]File can not be writen.[/bold red]')
             sys.exit()

@@ -19,49 +19,70 @@ def save_access_codes(args, basedir) -> list:
     '''
     Create a txt file listing BGCs codes
 
-    Arguments:
-    args -- object of class Args containing user inputs
-    basedir -- main module path
+    Parameters
+    ----------
+    args : Args
+        object of class Args containing user inputs
+    basedir : str
+        main module path
     '''
     df = pd.DataFrame(
         columns=['Code', 'Organism', 'Compounds', 'Biosynthetic Class',
                  'Completeness', 'Quality', 'Status']
         )
 
+    archive = f'{basedir}/src/db/{METADATA}'
+
     try:
-        with tarfile.open(f'{basedir}/src/db/{METADATA}') as tar:
-            for member in track(islice(tar, 1, None),
-            description='[bold green]Searching target access '
-                        'codes...[/bold green]',
-            total=len(tar.getmembers())-1):
-                with tar.extractfile(member) as handle:
+        with tarfile.open(archive) as tar:
+            members = [m for m in tar.getmembers() if m.isfile()]
+
+            for member in track(
+                islice(members, 1, None),
+                description='[bold green]Searching target access '
+                            'codes...[/bold green]',
+                total=max(len(members) - 1, 0),
+            ):
+                handle = tar.extractfile(member)
+                if handle is None:
+                    continue
+
+                with handle:
                     data = json.load(handle)
+
                 if treat_args(data, args):
-                    df.loc[member, 'Code'] = data['accession']
-                    df.loc[member, 'Organism'] = data['taxonomy']['name']
-                    df.loc[member, 'Compounds'] = ', '.join(
-                        [c.get('name') for c in data['compounds']]
-                        )
-                    df.loc[member, 'Biosynthetic Class'] = ', '.join(
-                        [b.get('class') for b in data['biosynthesis']['classes']]
-                        )
-                    df.loc[member, 'Completeness'] = data['completeness']
-                    df.loc[member, 'Quality'] = data['quality']
-                    df.loc[member, 'Status'] = data['status']
+                    row = {
+                        'Code': data['accession'],
+                        'Organism': data['taxonomy']['name'],
+                        'Compounds': ', '.join(
+                            c.get('name') for c in data['compounds']
+                            ),
+                        'Biosynthetic Class': ', '.join(
+                            b.get('class')
+                            for b in data['biosynthesis']['classes']
+                            ),
+                        'Completeness': data['completeness'],
+                        'Quality': data['quality'],
+                        'Status': data['status'],
+                    }
+                    df.loc[len(df)] = row
+
         if df.empty:
             console.print('[bold yellow]Your search had no '
                           'match[/bold yellow]')
-            sys.exit()
+            sys.exit(1)
+
         df.to_csv(
             f'{args.create_prefix}_codes.tsv', sep='\t', index=False
             )
         return df['Code'].to_list()
+
     except PermissionError:
         console.print(
             '[bold red]Permission to read directory or write '
             'file denied.[/bold red]'
             )
-        sys.exit()
+        sys.exit(1)
     except FileNotFoundError:
-        console.print(f'[bold red]{tar.name} not found.[/bold red]')
-        sys.exit()
+        console.print(f'[bold red]{archive} not found.[/bold red]')
+        sys.exit(1)

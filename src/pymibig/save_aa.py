@@ -16,9 +16,12 @@ def save_aa(args, access_codes: list[str], basedir: str) -> None:
     '''
     Save the desired amino acid sequences in a FASTa file.
 
-    Arguments:
-    args -- object of class Args containing user inputs
-    basedir -- main module path
+    Parameters:
+    ----------
+    args : Args
+        object of class Args containing user inputs
+    basedir : str
+        main module path
     '''
     desired_seqs: list = []
 

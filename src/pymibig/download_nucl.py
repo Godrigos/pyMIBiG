@@ -16,19 +16,20 @@ def download_nucl(basedir: str) -> None:
     '''
     Download Nucleotide GBK files tar.gz compressed.
 
-    Argumnents:
-    basedir -- main module path
+    Parameters:
+    ----------
+    basedir : str
+        main module path
     '''
     if not os.path.exists(f'{basedir}/src/db/{NUCLEOTIDE}'):
         try:
             resp = requests.get(GBK_LINK, stream=True, timeout=60)
             total_size = int(resp.headers.get('content-length', 0))
             with open(f'{basedir}/src/db/{NUCLEOTIDE}', mode='wb') as file:
-                for chunk in track(resp.iter_content(chunk_size=CHUNK_SIZE),
+                file.writelines(track(resp.iter_content(chunk_size=CHUNK_SIZE),
                 description='[bold green]Downloading nucleotides as '
                             'GBK...[/bold green]',
-                total=total_size / CHUNK_SIZE):
-                    file.write(chunk)
+                total=total_size / CHUNK_SIZE))
         except PermissionError:
             console.print('[bold red]File can not be writen.[/bold red]')
             sys.exit()

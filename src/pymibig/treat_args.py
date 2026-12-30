@@ -7,9 +7,12 @@ def treat_args(data, args) -> bool:
     Lower all user inputs an compare to lowered metadata. Evaluate the
     presence of an argument and include it in treatment
 
-    Arguments:
-    data -- MIBiG metadata from json files
-    args -- object of class Args containing user inputs
+    Paramenters:
+    -----------
+    data : Any
+        MIBiG metadata from json files
+    args : Args
+        object of class Args containing user inputs
     '''
 
     add: bool = True

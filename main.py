@@ -4,6 +4,7 @@ Responsible for calling other modules' functions.
 """
 
 import os
+import signal
 import sys
 
 from src.pymibig.console import console
@@ -35,8 +36,10 @@ def main() -> None:
         '[bold blue]Task completed! Check your result files.[/bold blue]'
         )
 
+def signal_handler(signal, frame):
+    print('\n\nExecution interrupted by the user.')
+    sys.exit(0)
+
 if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        sys.exit('\nExecution interrupted by the user.')
+    signal.signal(signal.SIGINT, signal_handler)
+    main()

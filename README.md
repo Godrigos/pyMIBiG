@@ -48,22 +48,24 @@ options:
 ```
 
 You have to use at least one of the following arguments: organism, product or
-biosynt. The others are optional.
+biosynt. The others are optional and defaults to `all`.
 
 On first execution `pyMIBiG` will download the database files from
 [MIBiG](https://mibig.secondarymetabolites.org/download) and save locally,
 so an internet connection will be needed, after that it can be used offline.
 
 Latest release of `pyMIBiG` will download from MIBiG
-**Version 4.0 (November 15, 2024)** the:
-- [Metadata](https://dl.secondarymetabolites.org/mibig/mibig_json_4.0.tar.gz)
+**Version 5.0 (December 12, 2026)** the:
+- [Metadata](https://dl.secondarymetabolites.org/mibig/mibig_json_5.0.tar.gz)
 in compressed format, including several JSON files;
-- [Nucleotide](https://dl.secondarymetabolites.org/mibig/mibig_gbk_4.0.tar.gz)
+- [Nucleotide](https://dl.secondarymetabolites.org/mibig/mibig_gbk_5.0.tar.gz)
 sequences of the biosynthetic gene clusters in compressed format, including
 several GBK files;
-- [Amino acid sequence translations](https://dl.secondarymetabolites.org/mibig/mibig_prot_seqs_4.0.fasta)
+- [Amino acid sequence translations](https://dl.secondarymetabolites.org/mibig/mibig_prot_seqs_5.0.fasta)
 of all genes from MIBiG entries are also available in a single compressed
 FASTa file.
+
+Version 1.4.0 uses MIBiG **Version 4.0 (November 15, 2024)**.
 
 Version 1.2.7 uses MIBiG **Version 3.1 (October 7, 2022)**.
 
@@ -79,7 +81,7 @@ The filenames will reflect the parameters used when searching the database.
 Ps.: Retired entries will be presented in the table, but there will be no sequences for them.
 
 ## Reference
-[MIBiG 4.0: Advancing Biosynthetic Gene Cluster Curation through Global Collaboration.](https://doi.org/10.1093/nar/gkae1115)
+[MIBiG 5.0: Advancing Biosynthetic Gene Cluster Curation through Global Collaboration.](https://doi.org/10.1093/nar/gkag1161)
 
 ## License
 

@@ -17,8 +17,10 @@ def download_aa(basedir: str) -> None:
     '''
     Download the amino acid FASTa file gzip complessed.
 
-    Argumnents:
-    basedir -- main module path
+    Parameters:
+    ----------
+    basedir : str
+        main module path
     '''
     if not os.path.exists(f'{basedir}/src/db/{AA}'):
         try:
