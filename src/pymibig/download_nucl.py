@@ -4,10 +4,13 @@ Download GBK files from MIBiG
 
 import os
 import sys
+
 import requests
 from rich.progress import track
+
 from src.pymibig.console import console
-from src.pymibig.constants import GBK_LINK, NUCLEOTIDE, CHUNK_SIZE
+from src.pymibig.constants import CHUNK_SIZE, GBK_LINK, NUCLEOTIDE
+
 
 def download_nucl(basedir: str) -> None:
     '''

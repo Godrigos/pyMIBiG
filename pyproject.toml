@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pymibig"
-dynamic = ["version"]
+version = "1.5.0"
 description = 'A small tool to download, match and save sequences from MIBiG.'
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "lgpl-3.0-or-later"
 keywords = ["Biosynthetic Gene Cluster", "MIBiG", "bioinformatics",
 "Secondary Metabolites"]
@@ -18,14 +18,14 @@ classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Topic :: Scientific/Engineering :: Bio-Informatics",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-  "Bio~=1.7",
-  "biopython~=1.85",
-  "Requests~=2.32",
-  "rich~=13.9",
-  "pandas~=2.2",
+  "bio~=1.8",
+  "biopython~=1.89",
+  "requests~=2.34",
+  "rich~=15.0",
+  "pandas~=3.1",
 ]
 
 [project.scripts]
@@ -35,9 +35,6 @@ pymibig = "main:main"
 Documentation = "https://github.com/Godrigos/pyMIBiG#readme"
 Issues = "https://github.com/Godrigos/pyMIBiG/issues"
 Source = "https://github.com/Godrigos/pyMIBiG"
-
-[tool.hatch.version]
-path = "src/pymibig/__about__.py"
 
 [tool.hatch.build]
 exclude = [

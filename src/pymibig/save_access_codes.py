@@ -2,15 +2,18 @@
 Save target's BGCs access codes.
 """
 
-import sys
 import json
+import sys
 import tarfile
 from itertools import islice
+
 import pandas as pd
 from rich.progress import track
+
 from src.pymibig.console import console
-from src.pymibig.treat_args import treat_args
 from src.pymibig.constants import METADATA
+from src.pymibig.treat_args import treat_args
+
 
 def save_access_codes(args, basedir) -> list:
     '''

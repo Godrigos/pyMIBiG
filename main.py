@@ -3,16 +3,17 @@ The main module of the package.
 Responsible for calling other modules' functions.
 """
 
-import sys
 import os
+import sys
+
+from src.pymibig.console import console
+from src.pymibig.download_aa import download_aa
 from src.pymibig.download_json import download_json
 from src.pymibig.download_nucl import download_nucl
-from src.pymibig.download_aa import download_aa
+from src.pymibig.get_args import get_args
+from src.pymibig.save_aa import save_aa
 from src.pymibig.save_access_codes import save_access_codes
 from src.pymibig.save_nucl import save_nucl
-from src.pymibig.save_aa import save_aa
-from src.pymibig.console import console
-from src.pymibig.get_args import get_args
 
 basedir: str = os.path.dirname(__file__)
 

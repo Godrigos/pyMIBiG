@@ -2,13 +2,16 @@
 Download FASTa file from MIBiG
 """
 
+import gzip
 import os
 import sys
-import gzip
+
 import requests
 from rich.progress import track
+
 from src.pymibig.console import console
-from src.pymibig.constants import FASTA_LINK, AA, CHUNK_SIZE
+from src.pymibig.constants import AA, CHUNK_SIZE, FASTA_LINK
+
 
 def download_aa(basedir: str) -> None:
     '''

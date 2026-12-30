@@ -2,14 +2,17 @@
 Save the matched amino acid sequences in FASTa format.
 """
 
-import sys
 import gzip
-from rich.progress import track
+import sys
+
 from Bio import SeqIO
+from rich.progress import track
+
 from src.pymibig.console import console
 from src.pymibig.constants import AA
 
-def save_aa(args, access_codes: str, basedir: str) -> None:
+
+def save_aa(args, access_codes: list[str], basedir: str) -> None:
     '''
     Save the desired amino acid sequences in a FASTa file.
 

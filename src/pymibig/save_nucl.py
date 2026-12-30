@@ -2,16 +2,19 @@
 Save the matched nucleotide sequences in FASTa format.
 """
 
+import io
 import sys
 import tarfile
-import io
 from itertools import islice
-from rich.progress import track
+
 from Bio import SeqIO
+from rich.progress import track
+
 from src.pymibig.console import console
 from src.pymibig.constants import NUCLEOTIDE
 
-def save_nucl(args, access_codes: str, basedir: str) -> None:
+
+def save_nucl(args, access_codes: list[str], basedir: str) -> None:
     '''
     Save the desired nucleotide sequences in a FASTa file.
 

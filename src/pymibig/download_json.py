@@ -4,10 +4,13 @@ Download JSON metadta files from MIBiG
 
 import os
 import sys
+
 import requests
 from rich.progress import track
+
 from src.pymibig.console import console
-from src.pymibig.constants import JSON_LINK, METADATA, CHUNK_SIZE
+from src.pymibig.constants import CHUNK_SIZE, JSON_LINK, METADATA
+
 
 def download_json(basedir: str) -> None:
     '''

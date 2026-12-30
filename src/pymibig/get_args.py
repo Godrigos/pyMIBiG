@@ -3,6 +3,7 @@ Get arguments from user.
 """
 
 import argparse
+
 from src.pymibig.args_class import Args
 
 
