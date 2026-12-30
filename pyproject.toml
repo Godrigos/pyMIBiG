@@ -36,6 +36,12 @@ Documentation = "https://github.com/Godrigos/pyMIBiG#readme"
 Issues = "https://github.com/Godrigos/pyMIBiG/issues"
 Source = "https://github.com/Godrigos/pyMIBiG"
 
+[[tool.uv.index]]
+name = "forgejo"
+url = "https://forgejo.remylebeau.uk"
+publish-url = "https://forgejo.remylebeau.uk/api/packages/Godrigos/pypi"
+explicit = true
+
 [tool.hatch.build]
 exclude = [
   "/.vscode",
