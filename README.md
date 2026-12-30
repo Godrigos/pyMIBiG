@@ -4,7 +4,7 @@
 ![PyPI - Downloads](https://img.shields.io/pypi/dm/pymibig)
 
 
-A small tool to download, match and save sequences from [MIBiG](https://mibig.secondarymetabolites.org/).
+A small tool to download, match, filter and save sequences from [MIBiG](https://mibig.secondarymetabolites.org/).
 
 `pyMIBiG` can search by "organism name", "compound / product",
 "biosynthetic class" and "entry quality" as intersections of every argument added.
@@ -62,8 +62,7 @@ in compressed format, including several JSON files;
 sequences of the biosynthetic gene clusters in compressed format, including
 several GBK files;
 - [Amino acid sequence translations](https://dl.secondarymetabolites.org/mibig/mibig_prot_seqs_5.0.fasta)
-of all genes from MIBiG entries are also available in a single compressed
-FASTa file.
+of all genes from MIBiG entries are also available in a single FASTa file.
 
 Version 1.4.0 uses MIBiG **Version 4.0 (November 15, 2024)**.
 
